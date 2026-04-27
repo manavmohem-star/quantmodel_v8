@@ -1,0 +1,80 @@
+services:
+  # Fast Path Engine: WebSocket ingestion, signal generation, risk checks, execution
+  engine:
+    build: .
+    container_name: quantmodel_engine
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - ALPACA_API_KEY=${ALPACA_API_KEY}
+      - ALPACA_SECRET_KEY=${ALPACA_SECRET_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - BINANCE_API_KEY=${BINANCE_API_KEY}
+      - BINANCE_SECRET_KEY=${BINANCE_SECRET_KEY}
+      - PYTHONPATH=/app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    command: >
+      sh -c "python data_engine.py &
+             python signal_engine.py &
+             python risk_engine.py &
+             python execution.py"
+
+  # Slow Path Workers: LLM analysis, regime detection, ML retraining
+  ai_worker:
+    build: .
+    container_name: quantmodel_ai_worker
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ALPACA_API_KEY=${ALPACA_API_KEY}
+      - ALPACA_SECRET_KEY=${ALPACA_SECRET_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - BINANCE_API_KEY=${BINANCE_API_KEY}
+      - BINANCE_SECRET_KEY=${BINANCE_SECRET_KEY}
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    command: python ai_worker.py
+
+  regime_worker:
+    build: .
+    container_name: quantmodel_regime_worker
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ALPACA_API_KEY=${ALPACA_API_KEY}
+      - ALPACA_SECRET_KEY=${ALPACA_SECRET_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - BINANCE_API_KEY=${BINANCE_API_KEY}
+      - BINANCE_SECRET_KEY=${BINANCE_SECRET_KEY}
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    command: python regime_worker.py
+
+  feedback_loop:
+    build: .
+    container_name: quantmodel_feedback
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    command: python feedback_loop.py
+
+  # Dashboard: Streamlit interface for monitoring and control
+  dashboard:
+    build: .
+    container_name: quantmodel_dashboard
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0
+
+volumes:
+  data:

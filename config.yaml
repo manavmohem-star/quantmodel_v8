@@ -1,0 +1,131 @@
+# quantmodel v8 Configuration
+
+# Alpaca Paper Trading Credentials (set via environment variables)
+alpaca:
+  api_key: ${ALPACA_API_KEY}
+  secret_key: ${ALPACA_SECRET_KEY}
+  base_url: https://paper-api.alpaca.markets  # Paper trading endpoint
+
+# OpenRouter API Configuration
+openrouter:
+  api_key: ${OPENROUTER_API_KEY}
+  model: openai/gpt-oss-120b:free
+  base_url: https://openrouter.ai/api/v1
+
+# Data Sources
+data_sources:
+  # Alpaca for US stocks and crypto
+  alpaca:
+    enabled: true
+    # Use same credentials as above
+  # Binance for futures and additional crypto data (if needed)
+  binance:
+    enabled: true
+    api_key: ${BINANCE_API_KEY}
+    secret_key: ${BINANCE_SECRET_KEY}
+    # Use testnet for paper trading
+    testnet: true
+
+# Asset Classes to Trade
+asset_classes:
+  - us_equities
+  - crypto
+  - crypto_futures
+
+# Trading Symbols (examples - can be overridden via environment or config)
+symbols:
+  us_equities: [AAPL, MSFT, GOOGL, TSLA, NVDA]
+  crypto: [BTC/USD, ETH/USD, SOL/USD]
+  crypto_futures: [BTCPERP, ETHPERP]  # Binance perpetual futures
+
+# Data Engine Settings
+data_engine:
+  # How often to fetch market data (seconds)
+  fetch_interval: 5
+  # Order book depth for imbalance calculation
+  order_book_depth: 20
+  # Funding rate fetch interval (hours)
+  funding_rate_interval: 1
+  # Cache TTL for state data (seconds)
+  state_cache_ttl: 30
+
+# State Cache Settings
+state_cache:
+  # Redis connection (if using Redis) or in-memory
+  backend: memory  # Options: memory, redis
+  redis:
+    host: localhost
+    port: 6379
+    db: 0
+
+# Signal Engine Settings
+signal_engine:
+  # Thresholds for signal generation
+  order_book_imbalance_threshold: 0.2
+  funding_rate_mean_reversion_threshold: 0.0001  # 1 basis point
+  regime_change_threshold: 0.7  # Probability threshold for regime shift
+
+# AI Worker Settings
+ai_worker:
+  # How often to run slow analysis (seconds)
+  slow_analysis_interval: 300  # 5 minutes
+  # Context window for regime analysis
+  regime_analysis_window: 100  # Number of historical periods
+  # OpenRouter timeout
+  timeout: 30
+
+# Regime Worker Settings
+regime_worker:
+  # Features to use for regime detection
+  features: [volatility, volume, spread, funding_rate, price_change]
+  # Number of regimes to detect
+  n_regimes: 3
+  # Retrain interval (hours)
+  retrain_interval: 24
+
+# Risk Engine Settings
+risk_engine:
+  # Maximum position size as fraction of portfolio
+  max_position_size: 0.1
+  # Maximum daily loss limit
+  max_daily_loss: 0.02
+  # VaR confidence level
+  var_confidence: 0.95
+  # Circuit breaker thresholds
+  circuit_breakers:
+    # Trigger if drawdown exceeds this fraction
+    max_drawdown: 0.15
+    # Trigger if consecutive losses exceed this count
+    consecutive_losses: 5
+    # Trigger if volatility spikes above this multiple of average
+    volatility_spike: 3.0
+
+# Execution Engine Settings
+execution:
+  # Order types: market, limit, ioc, fok
+  default_order_type: limit
+  # Slippage tolerance (basis points)
+  slippage_tolerance: 5
+  # Max order size as fraction of average daily volume
+  max_order_size_adv: 0.1
+  # Rebalance frequency (seconds)
+  rebalance_interval: 60
+
+# Dashboard Settings
+dashboard:
+  port: 8501
+  host: 0.0.0.0
+  refresh_interval: 5  # Seconds
+
+# Logging
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  file: quantmodel_v8.log
+
+# Environment Variables Reference
+# ALPACA_API_KEY: your_alpaca_api_key
+# ALPACA_SECRET_KEY: your_alpaca_secret_key
+# OPENROUTER_API_KEY: your_openrouter_api_key
+# BINANCE_API_KEY: your_binance_api_key (optional)
+# BINANCE_SECRET_KEY: your_binance_secret_key (optional)

@@ -1,0 +1,16 @@
+# Backup files
+*.backup*
+*.bak
+*.original*
+# Logs
+*.log
+*.pid
+# PyCache
+__pycache__
+*.pyc
+# Env
+.env
+# Data engine specific
+data_engine.py.before_*
+data_engine.py.yfinance_*
+.env
