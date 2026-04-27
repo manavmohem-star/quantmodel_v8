@@ -1,0 +1,217 @@
+aiohappyeyeballs==2.6.1
+aiohttp==3.13.1
+aiohttp-client-cache==0.11.1
+aiosignal==1.4.0
+aiosqlite==0.20.0
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.11.0
+appnope==0.1.4
+archspec @ file:///home/conda/feedstock_root/build_artifacts/archspec_1737352602016/work
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+arrow==1.3.0
+asttokens==3.0.0
+async-lru==2.0.5
+attrs==25.4.0
+babel==2.17.0
+beautifulsoup4==4.14.2
+bleach==6.2.0
+boltons @ file:///home/conda/feedstock_root/build_artifacts/boltons_1749686179973/work
+Brotli @ file:///Users/runner/miniforge3/conda-bld/brotli-split_1749229914644/work
+cattrs==25.3.0
+certifi @ file:///home/conda/feedstock_root/build_artifacts/certifi_1752493286596/work/certifi
+cffi @ file:///Users/runner/miniforge3/conda-bld/cffi_1725560578465/work
+charset-normalizer @ file:///home/conda/feedstock_root/build_artifacts/charset-normalizer_1746214863626/work
+click==8.3.0
+colorama @ file:///home/conda/feedstock_root/build_artifacts/colorama_1733218098505/work
+comm==0.2.3
+conda @ file:///Users/runner/miniforge3/conda-bld/conda_1744220052803/work/conda-src
+conda-libmamba-solver @ file:///home/conda/feedstock_root/build_artifacts/conda-libmamba-solver_1742219570693/work/src
+conda-package-handling @ file:///home/conda/feedstock_root/build_artifacts/conda-package-handling_1736345463896/work
+conda_package_streaming @ file:///home/conda/feedstock_root/build_artifacts/conda-package-streaming_1751548120229/work
+courlan==1.3.2
+curl_adapter==1.1.0
+curl_cffi==0.13.0
+dateparser==1.2.2
+debugpy==1.8.17
+decorator==5.2.1
+deepdiff==8.6.1
+defusedxml==0.8.0rc2
+distro @ file:///home/conda/feedstock_root/build_artifacts/distro_1734729835256/work
+et_xmlfile==2.0.0
+executing==2.2.1
+fastapi==0.116.2
+fastjsonschema==2.21.2
+filelock==3.24.3
+fqdn==1.5.1
+frozendict @ file:///Users/runner/miniforge3/conda-bld/frozendict_1728841362247/work
+frozenlist==1.8.0
+fsspec==2026.2.0
+h11==0.16.0
+h2 @ file:///home/conda/feedstock_root/build_artifacts/h2_1738578511449/work
+hf-xet==1.3.0
+hpack @ file:///home/conda/feedstock_root/build_artifacts/hpack_1737618293087/work
+html5lib==1.1
+htmldate==1.9.3
+httpcore==1.0.9
+httpx==0.28.1
+huggingface_hub==1.4.1
+hyperframe @ file:///home/conda/feedstock_root/build_artifacts/hyperframe_1737618333194/work
+idna @ file:///home/conda/feedstock_root/build_artifacts/idna_1733211830134/work
+importlib_metadata==8.7.0
+inscriptis==2.6.0
+ipykernel==7.0.1
+ipython==9.6.0
+ipython_pygments_lexers==1.1.1
+isoduration==20.11.0
+itsdangerous==2.2.0
+jedi==0.19.2
+Jinja2==3.1.6
+json5==0.12.1
+jsonpatch @ file:///home/conda/feedstock_root/build_artifacts/jsonpatch_1733814567314/work
+jsonpointer @ file:///Users/runner/miniforge3/conda-bld/jsonpointer_1725302931775/work
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+jupyter-events==0.12.0
+jupyter-lsp==2.3.0
+jupyter_client==8.6.3
+jupyter_core==5.8.1
+jupyter_server==2.17.0
+jupyter_server_terminals==0.5.3
+jupyterlab==4.4.9
+jupyterlab_pygments==0.3.0
+jupyterlab_server==2.27.3
+jusText==3.0.2
+lark==1.3.0
+libmambapy @ file:///Users/runner/miniforge3/conda-bld/mamba-split_1746516032751/work/libmambapy
+lxml==5.4.0
+lxml_html_clean==0.4.3
+markdown-it-py==4.0.0
+MarkupSafe==3.0.3
+matplotlib-inline==0.1.7
+mdurl==0.1.2
+menuinst @ file:///Users/runner/miniforge3/conda-bld/menuinst_1753546295087/work
+mistune==3.1.4
+multidict==6.7.0
+multitasking==0.0.12
+nbclient==0.10.2
+nbconvert==7.16.6
+nbformat==5.10.4
+nest-asyncio==1.6.0
+notebook_shim==0.2.4
+numpy==2.3.4
+openbb==4.5.0
+openbb-benzinga==1.5.0
+openbb-bls==1.2.0
+openbb-cftc==1.2.0
+openbb-commodity==1.4.0
+openbb-congress-gov==1.1.0
+openbb-core==1.5.2
+openbb-crypto==1.5.0
+openbb-currency==1.5.0
+openbb-derivatives==1.5.0
+openbb-econdb==1.4.0
+openbb-economy==1.5.0
+openbb-equity==1.5.0
+openbb-etf==1.5.0
+openbb-federal-reserve==1.5.0
+openbb-fixedincome==1.5.0
+openbb-fmp==1.5.1
+openbb-fred==1.5.0
+openbb-imf==1.2.0
+openbb-index==1.5.0
+openbb-intrinio==1.5.0
+openbb-news==1.5.0
+openbb-oecd==1.5.0
+openbb-platform-api==1.2.1
+openbb-polygon==1.5.0
+openbb-regulators==1.5.0
+openbb-sec==1.5.0
+openbb-tiingo==1.5.0
+openbb-tradingeconomics==1.5.0
+openbb-us-eia==1.2.0
+openbb-yfinance==1.5.0
+openpyxl==3.1.5
+orderly-set==5.5.0
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1745345660/work
+pandas==2.3.3
+pandocfilters==1.5.1
+parso==0.8.5
+peewee==3.18.2
+pexpect==4.9.0
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_platformdirs_1746710438/work
+pluggy @ file:///home/conda/feedstock_root/build_artifacts/pluggy_1747339660894/work
+prometheus_client==0.23.1
+prompt_toolkit==3.0.52
+propcache==0.4.1
+psutil==7.1.0
+ptyprocess==0.7.0
+pure_eval==0.2.3
+pycosat @ file:///Users/runner/miniforge3/conda-bld/pycosat_1732588505673/work
+pycparser @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pycparser_1733195786/work
+pycurl==7.45.7
+pydantic==2.12.3
+pydantic_core==2.41.4
+Pygments==2.19.2
+PyJWT==2.10.1
+PySocks @ file:///home/conda/feedstock_root/build_artifacts/pysocks_1733217236728/work
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.1
+python-json-logger==4.0.0
+python-multipart==0.0.20
+pytz==2025.2
+PyYAML==6.0.3
+pyzmq==27.1.0
+referencing==0.37.0
+regex==2025.10.23
+requests==2.32.5
+requests-cache==1.2.1
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+rfc3987-syntax==1.1.0
+rich==14.3.3
+rpds-py==0.27.1
+ruamel.yaml @ file:///Users/runner/miniforge3/conda-bld/ruamel.yaml_1749480012856/work
+ruamel.yaml.clib @ file:///Users/runner/miniforge3/conda-bld/ruamel.yaml.clib_1728724504988/work
+ruff==0.13.3
+Send2Trash==1.8.3
+setuptools==80.9.0
+shellingham==1.5.4
+six==1.17.0
+sniffio==1.3.1
+soupsieve==2.8
+stack-data==0.6.3
+starlette==0.48.0
+terminado==0.18.1
+tinycss2==1.4.0
+tld==0.13.1
+tornado==6.5.2
+tqdm @ file:///home/conda/feedstock_root/build_artifacts/tqdm_1735661334605/work
+trafilatura==2.0.0
+traitlets==5.14.3
+truststore @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_truststore_1739009763/work
+typer==0.24.1
+typer-slim==0.24.0
+types-python-dateutil==2.9.0.20251008
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+tzdata==2025.2
+tzlocal==5.3.1
+uri-template==1.3.0
+url-normalize==1.4.3
+urllib3 @ file:///home/conda/feedstock_root/build_artifacts/urllib3_1750271362675/work
+uuid7==0.1.0
+uvicorn==0.35.0
+wcwidth==0.2.14
+webcolors==24.11.1
+webencodings==0.5.1
+websocket-client==1.9.0
+websockets==15.0.1
+wheel==0.45.1
+xlrd==2.0.2
+xmltodict==0.13.0
+yarl==1.22.0
+yfinance==0.2.58
+zipp==3.23.0
+zstandard==0.23.0
